@@ -1,12 +1,13 @@
 # PR shepherd prompt
 
-Version 2.10 (2026-12-17). Copy everything inside the code block below into the
+Version 2.11 (2026-12-17). Copy everything inside the code block below into the
 prompt of your scheduled task, then edit the CONFIG block at the top. Nothing
 below CONFIG needs to change.
 
 See [README.md](README.md) for setup, and
 [examples/cbioportal-config.md](examples/cbioportal-config.md) for a filled-in
-CONFIG, and [RISK.md](RISK.md) for the risk levels as a table.
+CONFIG. The prompt reads its risk rules from [RISK.md](RISK.md), so the
+task needs this repository cloned (see the README).
 
 ```text
 CONFIG (edit only this block)
@@ -226,8 +227,7 @@ end of the run.
    - Summary: 1-2 sentences on what the PR does.
    - Risk: Low, Medium or High, the reason in one line, and
      "Affects:" one or more of affects_options.
-   - Approvals needed: Low 1; Medium 1 from someone who knows the area;
-     High 2, including an owner of that area.
+   - Approvals needed: as RISK.md gives for the tier.
    - Blocking findings (or "None"), unanswered suggestions (how many of
      your [Suggestion] threads have no commit, resolution or reply from
      the author yet, with a note that applying, resolving or replying to
@@ -283,33 +283,12 @@ end of the run.
    - After 3 review rounds with [Blocking] findings still open, say in the
      summary that the approach may need rethinking and ask for a human
      reviewer.
-   - Risk tier, set by what the change does, not by the author's claim.
-     Judge each PR by what it actually changes, never by its kind: a "bug
-     fix" or "feature" can be any tier.
-     Low = docs, tests only, UI text or typo fixes; changes contained in one
-     UI component (its own file, styles and tests, with no change to how
-     data is calculated); changes whose files are all under
-     low_risk_paths (one of them or any mix); or a feature that is entirely behind a feature flag
-     that is off by default. For the feature-flag case, verify it in
-     detail before choosing Low: find the flag, confirm its default is off
-     where the default is set, and confirm every changed code path runs
-     only when the flag is on, with no ungated changes to shared code,
-     APIs, or the database. Name the flag and where its default is set in
-     the summary. If any of this is unclear, choose Medium.
-     Medium = changes to logic or algorithms (how data is calculated,
-     sorted, filtered, or counted), global or shared CSS and themes, shared
-     utilities used across several views, and new features or fixes that
-     span several components. A Medium cue beats the one-component Low
-     rule: an algorithm fix inside one component is Medium.
-     High = database migrations or schema, REST API changes (above all
-     breaking ones), data import or validation, security or auth,
-     .github/workflows or deployment config, major dependency upgrades,
-     performance-sensitive queries.
-     If a change matches both Low and High, choose High. If no tier
-     clearly applies, choose Medium. Rate the change
-     only, never the author: an outside contributor's PR gets the same tier
-     as anyone else's. Set the label risk:low, risk:medium or risk:high and
-     remove any other risk: label.
+   - Risk tier: follow RISK.md, in the same folder of the cbio-ops-skills
+     clone as this prompt (pr-shepherd/RISK.md). Read it once at the start
+     of the run; it defines Low, Medium and High, the order to check them
+     in, how to rate CI and deployment changes, and the approvals each
+     tier needs. If you can't read it, stop and say so. Set the label
+     risk:low, risk:medium or risk:high and remove any other risk: label.
    - If the PR description says nothing about how the change was tested,
      ask once in the summary.
 
