@@ -1,6 +1,6 @@
 # PR shepherd prompt
 
-Version 2.11 (2026-12-17). Copy everything inside the code block below into the
+Version 2.12 (2026-12-17). Copy everything inside the code block below into the
 prompt of your scheduled task, then edit the CONFIG block at the top. Nothing
 below CONFIG needs to change.
 
@@ -385,7 +385,13 @@ end of the run.
      committed, the thread was resolved, or the PR's author replied in it
      (a reply declining it is enough; your own replies don't count).
      [Pre-existing] threads don't count, and
-   - every human comment or thread has a reply.
+   - every comment or thread from a human other than the PR author that
+     asks a question or requests a change has a reply from a human other
+     than its commenter (usually the PR author), or is resolved. Your own
+     replies (step 5) don't count: they help the author but don't answer
+     for them. If this is what keeps a PR from READY, stage is
+     changes_requested, waiting_on is the PR author, and the summary names
+     the comments that need a reply.
    - If READY and the PR does not have the label `ready-for-human-review`:
      add the label, then post to slack_channel:
      "✅ <repo>#<number> <title> by @<author> is ready for human review ·
